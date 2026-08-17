@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant — Houseplant Nursery Catalog</title>
+  <style>
+    /* Reset & Custom Properties */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-main: #f3f7ee;
+      --bg-card: #ffffff;
+      --bg-zebra: #f9fbf7;
+      --bg-hover: #eef5e9;
+      --color-forest: #2f4f3e;
+      --color-sage: #7c9473;
+      --color-sage-light: #e4ebd9;
+      --color-terracotta: #c96f4a;
+      --color-terracotta-soft: #fcf0eb;
+      --color-text: #2f4f3e;
+      --color-text-muted: #5c7365;
+      --border-color: rgba(124, 148, 115, 0.22);
+      
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      
+      --shadow-soft: 0 10px 30px rgba(47, 79, 62, 0.06), 0 2px 6px rgba(47, 79, 62, 0.03);
+      --shadow-card: 0 4px 18px rgba(47, 79, 62, 0.05);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 50px;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 2.5rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .site-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 1rem 1rem 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(124, 148, 115, 0.12);
+      color: var(--color-forest);
+      padding: 0.35rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.85rem;
+      border: 1px solid rgba(124, 148, 115, 0.25);
+    }
+
+    .brand-badge .leaf-symbol {
+      color: var(--color-terracotta);
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .site-header h1 {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--color-forest);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--color-terracotta);
+      margin-top: 0.35rem;
+      font-weight: 400;
+    }
+
+    .header-divider {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-sage), var(--color-terracotta), var(--color-sage), transparent);
+      width: 140px;
+      margin: 1.5rem auto 0;
+      opacity: 0.75;
+      border-radius: 2px;
+    }
+
+    /* Intro Subhead */
+    .catalog-intro {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .catalog-intro h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .catalog-intro p {
+      color: var(--color-text-muted);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Table Container & Table Styling */
+    .table-container {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    caption {
+      padding: 1.25rem 1.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-forest);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    thead {
+      background-color: var(--color-sage);
+    }
+
+    thead th {
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1.1rem 1.25rem;
+      border-bottom: 2px solid rgba(47, 79, 62, 0.15);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background-color 0.18s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--bg-zebra);
+    }
+
+    tbody tr:hover {
+      background-color: var(--bg-hover);
+    }
+
+    tbody th[scope="row"] {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-forest);
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    tbody td {
+      padding: 1.1rem 1.25rem;
+      color: var(--color-text);
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child th[scope="row"],
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grower-name {
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .price-value {
+      font-weight: 700;
+      color: var(--color-forest);
+      font-size: 1.02rem;
+    }
+
+    /* Pill Badges */
+    .pill {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Difficulty Pills */
+    .pill-very-easy {
+      background-color: #e4f2e7;
+      color: #1e5233;
+      border: 1px solid #c7e5cf;
+    }
+
+    .pill-easy {
+      background-color: #eef5e8;
+      color: #38612b;
+      border: 1px solid #d4e7cb;
+    }
+
+    .pill-moderate {
+      background-color: #fdf5e6;
+      color: #855913;
+      border: 1px solid #f6e4c4;
+    }
+
+    .pill-fussy {
+      background-color: var(--color-terracotta-soft);
+      color: #a44826;
+      border: 1px solid #f5cfc2;
+    }
+
+    /* Availability Pills */
+    .pill-in-stock {
+      background-color: var(--color-forest);
+      color: var(--bg-main);
+      border: 1px solid var(--color-forest);
+    }
+
+    .pill-low-stock {
+      background-color: #fff8e6;
+      color: #945d0b;
+      border: 1px solid #f5e0b3;
+    }
+
+    .pill-sold-out {
+      background-color: #edeae6;
+      color: #78736a;
+      border: 1px solid #dcd7ce;
+    }
+
+    /* Footer & Legend Section */
+    .site-footer {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      width: 100%;
+    }
+
+    .legend-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .legend-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--color-forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--color-sage-light);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+    }
+
+    .legend-item .pill {
+      min-width: 92px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Mobile Responsive Stacked Cards Layout */
+    @media (max-width: 600px) {
+      body {
+        padding: 1.5rem 0.85rem;
+      }
+
+      .site-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .table-container {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+        margin-bottom: 2rem;
+      }
+
+      table {
+        display: block;
+        width: 100%;
+      }
+
+      caption {
+        display: block;
+        border-radius: var(--radius-md);
+        margin-bottom: 1rem;
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--border-color);
+      }
+
+      thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      /* Visually hide thead accessibly (NOT display:none) */
+      thead tr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      tbody tr {
+        background-color: var(--bg-card);
+        border-radius: var(--radius-md);
+        margin-bottom: 1.25rem;
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+      }
+
+      tbody th[scope="row"] {
+        display: block;
+        background-color: var(--color-forest);
+        color: var(--bg-main);
+        padding: 0.9rem 1.25rem;
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 600;
+        border-bottom: 1px solid var(--border-color);
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1.25rem;
+        border-bottom: 1px solid #f0f4ec;
+        font-size: 0.92rem;
+        text-align: right;
+      }
+
+      tbody td:last-child {
+        border-bottom: none;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--color-sage);
+        text-align: left;
+        padding-right: 1rem;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .legend-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .site-footer {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand-badge">
+        <span class="leaf-symbol">&#127807;</span>
+        <span>Houseplant Sanctuary</span>
+      </div>
+      <h1>Verdant</h1>
+      <p class="tagline">Grow something good</p>
+      <hr class="header-divider">
+    </header>
+
+    <!-- Intro -->
+    <section class="catalog-intro">
+      <h2>Indoor Botanical Collection</h2>
+      <p>Explore our thoughtfully cultivated houseplants with complete care specifications, lighting requirements, and real-time nursery stock availability.</p>
+    </section>
+
+    <!-- Main Product Data Table -->
+    <main class="table-container">
+      <table>
+        <caption>Available Houseplants &amp; Care Details</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plant</th>
+            <th scope="col">Grower</th>
+            <th scope="col">Price</th>
+            <th scope="col">Light Needs</th>
+            <th scope="col">Watering</th>
+            <th scope="col">Difficulty</th>
+            <th scope="col">Availability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Monstera Deliciosa</th>
+            <td data-label="Grower"><span class="grower-name">Fern &amp; Frond</span></td>
+            <td data-label="Price"><span class="price-value">$34</span></td>
+            <td data-label="Light Needs">Bright indirect</td>
+            <td data-label="Watering">Weekly</td>
+            <td data-label="Difficulty"><span class="pill pill-easy">Easy</span></td>
+            <td data-label="Availability"><span class="pill pill-in-stock">In Stock</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Snake Plant 'Laurentii'</th>
+            <td data-label="Grower"><span class="grower-name">Rooted Co.</span></td>
+            <td data-label="Price"><span class="price-value">$22</span></td>
+            <td data-label="Light Needs">Low to bright</td>
+            <td data-label="Watering">Every 2-3 weeks</td>
+            <td data-label="Difficulty"><span class="pill pill-very-easy">Very Easy</span></td>
+            <td data-label="Availability"><span class="pill pill-in-stock">In Stock</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Fiddle Leaf Fig</th>
+            <td data-label="Grower"><span class="grower-name">Canopy</span></td>
+            <td data-label="Price"><span class="price-value">$58</span></td>
+            <td data-label="Light Needs">Bright indirect</td>
+            <td data-label="Watering">Weekly</td>
+            <td data-label="Difficulty"><span class="pill pill-moderate">Moderate</span></td>
+            <td data-label="Availability"><span class="pill pill-low-stock">Low Stock</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Golden Pothos</th>
+            <td data-label="Grower"><span class="grower-name">Fern &amp; Frond</span></td>
+            <td data-label="Price"><span class="price-value">$16</span></td>
+            <td data-label="Light Needs">Low to bright</td>
+            <td data-label="Watering">Weekly</td>
+            <td data-label="Difficulty"><span class="pill pill-very-easy">Very Easy</span></td>
+            <td data-label="Availability"><span class="pill pill-in-stock">In Stock</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Calathea Orbifolia</th>
+            <td data-label="Grower"><span class="grower-name">Leaf &amp; Loam</span></td>
+            <td data-label="Price"><span class="price-value">$29</span></td>
+            <td data-label="Light Needs">Medium indirect</td>
+            <td data-label="Watering">Keep moist</td>
+            <td data-label="Difficulty"><span class="pill pill-fussy">Fussy</span></td>
+            <td data-label="Availability"><span class="pill pill-in-stock">In Stock</span></td>
+          </tr>
+          <tr>
+            <th scope="row">ZZ Plant</th>
+            <td data-label="Grower"><span class="grower-name">Rooted Co.</span></td>
+            <td data-label="Price"><span class="price-value">$27</span></td>
+            <td data-label="Light Needs">Low to bright</td>
+            <td data-label="Watering">Every 3 weeks</td>
+            <td data-label="Difficulty"><span class="pill pill-very-easy">Very Easy</span></td>
+            <td data-label="Availability"><span class="pill pill-in-stock">In Stock</span></td>
+          </tr>
+          <tr>
+            <th scope="row">String of Pearls</th>
+            <td data-label="Grower"><span class="grower-name">Succulent Sky</span></td>
+            <td data-label="Price"><span class="price-value">$19</span></td>
+            <td data-label="Light Needs">Bright light</td>
+            <td data-label="Watering">Sparingly</td>
+            <td data-label="Difficulty"><span class="pill pill-moderate">Moderate</span></td>
+            <td data-label="Availability"><span class="pill pill-sold-out">Sold Out</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Bird of Paradise</th>
+            <td data-label="Grower"><span class="grower-name">Canopy</span></td>
+            <td data-label="Price"><span class="price-value">$65</span></td>
+            <td data-label="Light Needs">Bright direct</td>
+            <td data-label="Watering">Weekly</td>
+            <td data-label="Difficulty"><span class="pill pill-moderate">Moderate</span></td>
+            <td data-label="Availability"><span class="pill pill-low-stock">Low Stock</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Peace Lily</th>
+            <td data-label="Grower"><span class="grower-name">Leaf &amp; Loam</span></td>
+            <td data-label="Price"><span class="price-value">$24</span></td>
+            <td data-label="Light Needs">Low to medium</td>
+            <td data-label="Watering">When drooping</td>
+            <td data-label="Difficulty"><span class="pill pill-easy">Easy</span></td>
+            <td data-label="Availability"><span class="pill pill-in-stock">In Stock</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <!-- Footer Legend -->
+    <footer class="site-footer">
+      <div class="legend-container">
+        <div class="legend-block">
+          <h3>Care Difficulty Guide</h3>
+          <div class="legend-items">
+            <div class="legend-item">
+              <span class="pill pill-very-easy">Very Easy</span>
+              <span>Thrives with minimal attention; highly forgiving.</span>
+            </div>
+            <div class="legend-item">
+              <span class="pill pill-easy">Easy</span>
+              <span>Requires basic care and routine weekly maintenance.</span>
+            </div>
+            <div class="legend-item">
+              <span class="pill pill-moderate">Moderate</span>
+              <span>Needs consistent light &amp; tailored watering balance.</span>
+            </div>
+            <div class="legend-item">
+              <span class="pill pill-fussy">Fussy</span>
+              <span>Sensitive to humidity changes &amp; direct sunlight.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-block">
+          <h3>Stock Availability Guide</h3>
+          <div class="legend-items">
+            <div class="legend-item">
+              <span class="pill pill-in-stock">In Stock</span>
+              <span>Available for immediate nursery pickup or delivery.</span>
+            </div>
+            <div class="legend-item">
+              <span class="pill pill-low-stock">Low Stock</span>
+              <span>Fewer than 5 specimens left in greenhouse stock.</span>
+            </div>
+            <div class="legend-item">
+              <span class="pill pill-sold-out">Sold Out</span>
+              <span>Currently out of stock; pending grower restocking.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        &copy; Verdant Plant Nursery &bull; Hand-cultivated in organic soil blends &bull; All rights reserved
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
